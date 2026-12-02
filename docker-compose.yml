@@ -35,7 +35,9 @@ services:
     container_name: sender-backend
     restart: unless-stopped
     ports:
-      # A VPS publica em 3003 (o nginx aponta pra la); local usa 3001.
+      # Na VPS: API_PORT=127.0.0.1:3003. So o nginx do host chega na API, que
+      # sai para a internet com HTTPS em api-disparo.gestaorm.online. Local
+      # usa 3001.
       - '${API_PORT:-3001}:3001'
     depends_on:
       - sender-db
@@ -71,7 +73,9 @@ services:
     container_name: sender-nginx
     restart: unless-stopped
     ports:
-      - '80:80'
+      # Na VPS a porta 80 e do nginx do host, que faz o HTTPS da API. La este
+      # servico fica parado ou so no loopback (NGINX_PORT=127.0.0.1:8081).
+      - '${NGINX_PORT:-80}:80'
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
